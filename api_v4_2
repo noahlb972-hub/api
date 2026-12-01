@@ -2,15 +2,9 @@ from flask import Flask, jsonify, request
 
 from db import Database
 
-
-
 app = Flask(__name__)
 
-
-
 db = Database("192.168.1.132", "extern_user", "Bt5@c13l972", "ciel2027")
-
-
 
 @app.route('/v4/etudiants/', methods=['GET'])
 
@@ -22,8 +16,6 @@ def getEtudiants():
         return jsonify({'message': 'Echec de connexion à la base de données'}), 500
     if code == 401:
         return jsonify({'message': 'Accès non autorisé'}), 401
-
-        
     etudiants = []
 
     data = db.readAll()
